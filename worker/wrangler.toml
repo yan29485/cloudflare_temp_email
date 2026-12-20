@@ -1,0 +1,33 @@
+name = "cloudflare-temp-email"
+main = "src/worker.ts"
+compatibility_date = "2025-04-01"
+compatibility_flags = [ "nodejs_compat" ]
+keep_vars = true
+workers_dev = true
+
+[assets]
+directory = "../frontend/dist"
+binding = "ASSETS"
+run_worker_first = true
+
+[vars]
+DOMAINS = ["jian39.cloudns.org"]
+DEFAULT_DOMAINS = ["jian39.cloudns.org"]
+TITLE = "Temp Email"
+DEFAULT_LANG = "zh"
+PREFIX = "tmp"
+ENABLE_USER_CREATE_EMAIL = true
+ENABLE_USER_DELETE_EMAIL = true
+ENABLE_AUTO_REPLY = false
+
+[[d1_databases]]
+binding = "DB"
+database_name = "temp-email-db"
+database_id = "114de2b5-6a67-4cfb-a770-154c893cf15d"
+
+[[routes]]
+pattern = "mail.jian39.cloudns.org"
+custom_domain = true
+
+[observability]
+enabled = true
